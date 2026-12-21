@@ -59,7 +59,6 @@
       helperTip: "<strong>Dica:</strong> Clique em qualquer módulo no desenho para editar suas medidas, ou use o botão \"Alinhar em sequência\" no inspetor.",
       secWallDims: "Dimensões das Paredes (cm)",
       ceilingHeight: "Altura do Teto / Pé-direito (cm)",
-      ceilingFillerLabel: "Enchimento até o teto (Fechamento)",
       secCabinetStd: "Padrões de Marcenaria (cm)",
       baseHeight: "Altura Bancada (c/ tampo)",
       baseDepth: "Profundidade Balcão",
@@ -205,7 +204,6 @@
       helperTip: "<strong>Tip:</strong> Tap or click any module in the drawing to edit its dimensions, or use \"Auto-pack\" in the inspector.",
       secWallDims: "Wall Dimensions (cm)",
       ceilingHeight: "Ceiling Height (cm)",
-      ceilingFillerLabel: "Ceiling Filler / Top Closure",
       secCabinetStd: "Cabinetry Standards (cm)",
       baseHeight: "Counter Height (w/ top)",
       baseDepth: "Base Depth",
@@ -557,7 +555,6 @@
       wallALength: 300,
       wallBLength: 220,
       ceilingHeight: 260,
-      ceilingFiller: false,
       baseHeight: 90,
       baseDepth: 60,
       toeKick: 15,
@@ -880,12 +877,6 @@
       });
     });
 
-    document.getElementById("ceilingFiller").addEventListener("change", (e) => {
-      state.settings.ceilingFiller = e.target.checked;
-      saveState();
-      renderAll();
-    });
-
     // Dimensions toggle & camera controls
     document.getElementById("toggleDimensions").addEventListener("change", (e) => {
       state.showDimensions = e.target.checked;
@@ -935,12 +926,6 @@
         saveState();
         renderAll();
       });
-    });
-
-    document.getElementById("ceilingFiller").addEventListener("change", (e) => {
-      state.settings.ceilingFiller = e.target.checked;
-      saveState();
-      renderAll();
     });
 
     document.getElementById("modFlip").addEventListener("change", (e) => {
@@ -1089,15 +1074,8 @@
   function syncSettingsToInputs() {
     Object.entries(state.settings).forEach(([k, v]) => {
       const el = document.getElementById(k);
-      if (!el) return;
-      if (el.type === "checkbox") {
-        el.checked = Boolean(v);
-      } else {
-        el.value = v;
-      }
+      if (el) el.value = v;
     });
-    const cf = document.getElementById("ceilingFiller");
-    if (cf) cf.checked = Boolean(state.settings.ceilingFiller);
   }
 
   function sharesVerticalSpace(a, b) {
@@ -1824,32 +1802,6 @@
         if (m.type === "base_corner" && isL && m.wall === "A" && (m.cornerReturn || m.depth) > m.depth) {
           const cr = m.cornerReturn || m.depth;
           cornerReturnBox = addBox(x0, y0 + toe, z1, x0 + m.depth, y1, cr, {
-            top: cabFinish.front,
-            front: cabFinish.front,
-            side: cabFinish.body,
-            stroke: strokeColor
-          }, m.id);
-        }
-      }
-
-      // Ceiling filler / closure panel between cabinet top and ceiling
-      if (
-        state.settings.ceilingFiller &&
-        (m.tier === "upper" || m.tier === "tall") &&
-        m.type !== "appliance_fridge" &&
-        m.type !== "upper_hood" &&
-        y1 < ceil - 1
-      ) {
-        const inset = 1;
-        if (m.wall === "A") {
-          addBox(x0, y1, z0, x1, ceil, Math.max(z0 + 4, z1 - inset), {
-            top: cabFinish.front,
-            front: cabFinish.front,
-            side: cabFinish.body,
-            stroke: strokeColor
-          }, m.id);
-        } else {
-          addBox(x0, y1, z0, Math.max(x0 + 4, x1 - inset), ceil, z1, {
             top: cabFinish.front,
             front: cabFinish.front,
             side: cabFinish.body,
@@ -2738,32 +2690,6 @@
         const ctH = 4 * scale;
         ctx.fillStyle = cntFinish.color;
         ctx.fillRect(rx, ry - ctH, rw, ctH);
-      }
-
-      // Ceiling filler / closure panel in Front Elevation
-      if (
-        state.settings.ceilingFiller &&
-        (m.tier === "upper" || m.tier === "tall") &&
-        m.type !== "appliance_fridge" &&
-        m.type !== "upper_hood" &&
-        m.elevation + m.height < ceil - 1
-      ) {
-        const ceilY = oy - ceil * scale;
-        const gapH = ry - ceilY;
-        ctx.save();
-        ctx.fillStyle = cabFinish.body;
-        ctx.strokeStyle = isConflict ? "#dc2626" : isSelected ? "#2563eb" : cabFinish.border;
-        ctx.lineWidth = 1;
-        ctx.fillRect(rx, ceilY, rw, gapH);
-        ctx.strokeRect(rx, ceilY, rw, gapH);
-        if (rw > 26 && gapH > 12) {
-          ctx.fillStyle = "#1e293b";
-          ctx.font = "9px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(`${ceil - (m.elevation + m.height)}cm`, rx + rw / 2, ceilY + gapH / 2);
-        }
-        ctx.restore();
       }
 
       // Label

@@ -8,7 +8,7 @@ Aplicação web interativa para projetar armários de cozinha planejados em form
   - Alterne entre **Linear (Normal)** e **Em L (Canto)** e entre **Português (PT)** e **Inglês (EN)**.
   - Modelos pré-configurados: *Cozinha em L Clássica (300×220 cm)*, *Linear Compacta (240 cm)*, *Linear Completa (340 cm)* e modelos vazios.
 - **Medidas, Teto e Padrões de Marcenaria**
-  - Dimensões configuráveis das paredes (Parede A e Parede B), **altura do teto / pé-direito (200–400 cm)**, **enchimento/fechamento até o teto**, altura da bancada, profundidade dos balcões/aéreos, rodapé/sóculo e vão entre bancada e aéreo.
+  - Dimensões configuráveis das paredes (Parede A e Parede B), **altura do teto / pé-direito (200–400 cm)**, altura da bancada, profundidade dos balcões/aéreos, rodapé/sóculo e vão entre bancada e aéreo.
 - **Catálogo de Componentes**
   - **Balcões Inferiores**: Balcão Portas, Gaveteiro (4G), Balcão Pia / Cuba, Balcão Cooktop, **Cooktop Basculante + Gaveta**, **Porta-Temperos**, **Porta-Pano de Prato (nicho aberto)** e **Canto em L** (com largura na Parede A e retorno na Parede B configuráveis).
   - **Armários Aéreos**: Aéreo Portas, Aéreo Basculante, Depurador / Coifa, Aéreo Geladeira, **Prateleiras (3 Níveis)** e **Aéreo Micro-ondas** (nicho inferior + portas superiores configuráveis).
@@ -17,7 +17,7 @@ Aplicação web interativa para projetar armários de cozinha planejados em form
 - **3 Modos de Visualização, Abrir Portas e Mobile**
   - **3D Interativo**: rotação por arraste/toque, zoom por roda do mouse ou pinça (*pinch-to-zoom*), seleção por clique/toque, cotas externas de largura e altura e opção **Abrir Portas** para visualizar o interior (prateleiras, gavetas puxadas e vassoureiro).
   - **Planta Baixa (2D Topo)**: paredes, balcões, canto em L, aéreos tracejados, cuba/cooktop, janelas e cotas.
-  - **Elevação Frontal**: vista frontal por parede com rodapé, bancada, aéreos, fechamento até o teto e cotas.
+  - **Elevação Frontal**: vista frontal por parede com rodapé, bancada, aéreos e cotas.
   - **Responsivo para Celular**: navegação inferior dedicada (`Desenho`, `Componentes`, `Inspetor`) para uso confortável em telas pequenas.
 - **Acabamentos e Validações**
   - Cores de MDF (Branco TX, Freijó Natural, Grafite Fosco, Verde Sálvia, Azul Petróleo), bancadas e puxadores.
