@@ -1836,12 +1836,23 @@
             }, m.id);
           }
           if (m.type === "base_sink") {
-            addBox(x0 + 18, y1 + ctH, z0 + 10, x1 - 18, y1 + ctH + 1, z1 - 10, {
+            const sx0 = x0 + Math.min(18, (x1 - x0) * 0.16);
+            const sx1 = x1 - Math.min(18, (x1 - x0) * 0.16);
+            const sz0 = z0 + 10;
+            const sz1 = z1 - 8;
+            const midX = (sx0 + sx1) / 2;
+            const rimBox = addBox(sx0, y1 + ctH, sz0, sx1, y1 + ctH + 1, sz1, {
               top: "#cbd5e1",
               front: "#94a3b8",
               side: "#94a3b8",
               stroke: "#475569"
             }, m.id, ctTopZ);
+            const rimZ = rimBox && rimBox.top ? rimBox.top.avgZ + 0.05 : ctTopZ;
+            addQuad([[sx0 + 3, y1 + ctH + 1.1, sz0 + 3], [sx1 - 3, y1 + ctH + 1.1, sz0 + 3], [sx1 - 3, y1 + ctH + 1.1, sz1 - 3], [sx0 + 3, y1 + ctH + 1.1, sz1 - 3]], "#64748b", "#334155", m.id, 1, rimZ);
+            // Faucet (torneira)
+            addBox(midX - 1.5, y1 + ctH, z0 + 3, midX + 1.5, y1 + ctH + 22, z0 + 6, { top: "#e2e8f0", front: "#cbd5e1", side: "#94a3b8", stroke: "#475569" }, m.id);
+            addBox(midX - 1.2, y1 + ctH + 19, z0 + 4, midX + 1.2, y1 + ctH + 22, z0 + 17, { top: "#e2e8f0", front: "#cbd5e1", side: "#94a3b8", stroke: "#475569" }, m.id);
+            addBox(midX - 1, y1 + ctH + 14, z0 + 15, midX + 1, y1 + ctH + 19, z0 + 17, { top: "#e2e8f0", front: "#cbd5e1", side: "#94a3b8", stroke: "#475569" }, m.id);
           }
           if (m.type === "base_cooktop" || m.type === "base_cooktop_combo") {
             addBox(x0 + 12, y1 + ctH, z0 + 8, x1 - 12, y1 + ctH + 1.5, z1 - 8, {
@@ -1860,12 +1871,23 @@
           }, m.id);
           const ctTopZ = ctBox && ctBox.top ? ctBox.top.avgZ + 0.1 : null;
           if (m.type === "base_sink") {
-            addBox(x0 + 10, y1 + ctH, z0 + 18, x1 - 10, y1 + ctH + 1, z1 - 18, {
+            const sz0 = z0 + Math.min(18, (z1 - z0) * 0.16);
+            const sz1 = z1 - Math.min(18, (z1 - z0) * 0.16);
+            const sx0 = x0 + 10;
+            const sx1 = x1 - 8;
+            const midZ = (sz0 + sz1) / 2;
+            const rimBox = addBox(sx0, y1 + ctH, sz0, sx1, y1 + ctH + 1, sz1, {
               top: "#cbd5e1",
               front: "#94a3b8",
               side: "#94a3b8",
               stroke: "#475569"
             }, m.id, ctTopZ);
+            const rimZ = rimBox && rimBox.top ? rimBox.top.avgZ + 0.05 : ctTopZ;
+            addQuad([[sx0 + 3, y1 + ctH + 1.1, sz0 + 3], [sx1 - 3, y1 + ctH + 1.1, sz0 + 3], [sx1 - 3, y1 + ctH + 1.1, sz1 - 3], [sx0 + 3, y1 + ctH + 1.1, sz1 - 3]], "#64748b", "#334155", m.id, 1, rimZ);
+            // Faucet (torneira)
+            addBox(x0 + 3, y1 + ctH, midZ - 1.5, x0 + 6, y1 + ctH + 22, midZ + 1.5, { top: "#e2e8f0", front: "#cbd5e1", side: "#94a3b8", stroke: "#475569" }, m.id);
+            addBox(x0 + 4, y1 + ctH + 19, midZ - 1.2, x0 + 17, y1 + ctH + 22, midZ + 1.2, { top: "#e2e8f0", front: "#cbd5e1", side: "#94a3b8", stroke: "#475569" }, m.id);
+            addBox(x0 + 15, y1 + ctH + 14, midZ - 1, x0 + 17, y1 + ctH + 19, midZ + 1, { top: "#e2e8f0", front: "#cbd5e1", side: "#94a3b8", stroke: "#475569" }, m.id);
           }
           if (m.type === "base_cooktop" || m.type === "base_cooktop_combo") {
             addBox(x0 + 8, y1 + ctH, z0 + 12, x1 - 8, y1 + ctH + 1.5, z1 - 12, {
@@ -2555,6 +2577,14 @@
       if (m.type === "base_sink") {
         ctx.strokeStyle = "#475569";
         ctx.strokeRect(rx + rw * 0.2, ry + rh * 0.2, rw * 0.6, rh * 0.6);
+        ctx.fillStyle = "#475569";
+        ctx.beginPath();
+        ctx.arc(rx + rw / 2, ry + rh / 2, Math.max(1.5, 2.2 * scale), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(rx + rw / 2, ry + rh * 0.12);
+        ctx.lineTo(rx + rw / 2, ry + rh * 0.35);
+        ctx.stroke();
       } else if (m.type === "base_cooktop" || m.type === "base_cooktop_combo") {
         ctx.fillStyle = "#1e293b";
         const r = Math.min(rw, rh) * 0.12;
@@ -2728,6 +2758,20 @@
         const ctH = 4 * scale;
         ctx.fillStyle = cntFinish.color;
         ctx.fillRect(rx, ry - ctH, rw, ctH);
+        if (m.type === "base_sink") {
+          const cx = rx + rw / 2;
+          const cyTop = ry - ctH;
+          ctx.save();
+          ctx.strokeStyle = "#475569";
+          ctx.lineWidth = Math.max(1.5, 2.2 * scale);
+          ctx.beginPath();
+          ctx.moveTo(cx, cyTop);
+          ctx.lineTo(cx, cyTop - 18 * scale);
+          ctx.arc(cx + 5 * scale, cyTop - 18 * scale, 5 * scale, Math.PI, 0, false);
+          ctx.lineTo(cx + 10 * scale, cyTop - 13 * scale);
+          ctx.stroke();
+          ctx.restore();
+        }
       }
 
       // Label
