@@ -1913,10 +1913,17 @@
           const oz = fz + th * Math.sin(1.0);
           const oy = frontY1 - th * Math.cos(1.0);
           addQuad([[x0 + 1, oy, oz], [x1 - 1, oy, oz], [x1 - 1, frontY1, fz], [x0 + 1, frontY1, fz]], cabFinish.front, strokeColor, m.id);
-          // Bottom drawer pulled out
+          // Bottom drawer pulled out (fruteira ventilada)
           const pull = 22;
           addBox(x0 + 2, frontY0 + 1, z1 - 10, x1 - 2, midY - 2, z1 + pull - 1, { top: "#f1f5f9", front: cabFinish.front, side: "#e2e8f0", stroke: strokeColor }, m.id);
-          addQuad([[x0 + 1, frontY0, z1 + pull], [x1 - 1, frontY0, z1 + pull], [x1 - 1, midY - 0.5, z1 + pull], [x0 + 1, midY - 0.5, z1 + pull]], cabFinish.front, strokeColor, m.id);
+          const dFront = addQuad([[x0, frontY0, z1 + pull], [x1, frontY0, z1 + pull], [x1, midY - 0.5, z1 + pull], [x0, midY - 0.5, z1 + pull]], cabFinish.front, strokeColor, m.id);
+          const slotZ = dFront ? dFront.avgZ + 0.05 : null;
+          for (let s = 0; s < 3; s++) {
+            const sy = frontY0 + 6 + s * 6;
+            if (sy + 2.2 < midY - 4) {
+              addQuad([[x0 + 6, sy, z1 + pull + 0.3], [x1 - 6, sy, z1 + pull + 0.3], [x1 - 6, sy + 2.2, z1 + pull + 0.3], [x0 + 6, sy + 2.2, z1 + pull + 0.3]], "#1e293b", strokeColor, m.id, 1, slotZ);
+            }
+          }
         } else if (isDrawer) {
           const stepY = (frontY1 - frontY0) / div;
           for (let i = 0; i < div; i++) {
@@ -2000,7 +2007,14 @@
           addQuad([[ox, oy, z0 + 1], [ox, oy, z1 - 1], [fx, frontY1, z1 - 1], [fx, frontY1, z0 + 1]], cabFinish.front, strokeColor, m.id);
           const pull = 22;
           addBox(x1 - 10, frontY0 + 1, z0 + 2, x1 + pull - 1, midY - 2, z1 - 2, { top: "#f1f5f9", front: cabFinish.front, side: "#e2e8f0", stroke: strokeColor }, m.id);
-          addQuad([[x1 + pull, frontY0, z0 + 1], [x1 + pull, frontY0, z1 - 1], [x1 + pull, midY - 0.5, z1 - 1], [x1 + pull, midY - 0.5, z0 + 1]], cabFinish.front, strokeColor, m.id);
+          const dFront = addQuad([[x1 + pull, frontY0, z0], [x1 + pull, frontY0, z1], [x1 + pull, midY - 0.5, z1], [x1 + pull, midY - 0.5, z0]], cabFinish.front, strokeColor, m.id);
+          const slotZ = dFront ? dFront.avgZ + 0.05 : null;
+          for (let s = 0; s < 3; s++) {
+            const sy = frontY0 + 6 + s * 6;
+            if (sy + 2.2 < midY - 4) {
+              addQuad([[x1 + pull + 0.3, sy, z0 + 6], [x1 + pull + 0.3, sy, z1 - 6], [x1 + pull + 0.3, sy + 2.2, z1 - 6], [x1 + pull + 0.3, sy + 2.2, z0 + 6]], "#1e293b", strokeColor, m.id, 1, slotZ);
+            }
+          }
         } else if (isDrawer) {
           const stepY = (frontY1 - frontY0) / div;
           for (let i = 0; i < div; i++) {
@@ -2123,7 +2137,13 @@
           const hyTop = frontY1 - 6;
           addQuad([[midX - 8, hyTop, fz + 0.4], [midX + 8, hyTop, fz + 0.4], [midX + 8, hyTop + 1.5, fz + 0.4], [midX - 8, hyTop + 1.5, fz + 0.4]], hdlFinish.color, hdlFinish.color, m.id, 1, hZ);
           addQuad([[x0, frontY0, fz], [x1, frontY0, fz], [x1, midY, fz], [x0, midY, fz]], cabFinish.front, strokeColor, m.id, 1, dZ);
-          const hyBot = frontY0 + (midY - frontY0) * 0.65;
+          for (let s = 0; s < 3; s++) {
+            const sy = frontY0 + 6 + s * 6;
+            if (sy + 2.2 < midY - 8) {
+              addQuad([[x0 + 6, sy, fz + 0.3], [x1 - 6, sy, fz + 0.3], [x1 - 6, sy + 2.2, fz + 0.3], [x0 + 6, sy + 2.2, fz + 0.3]], "#1e293b", strokeColor, m.id, 1, hZ);
+            }
+          }
+          const hyBot = midY - 6;
           addQuad([[midX - 8, hyBot, fz + 0.4], [midX + 8, hyBot, fz + 0.4], [midX + 8, hyBot + 1.5, fz + 0.4], [midX - 8, hyBot + 1.5, fz + 0.4]], hdlFinish.color, hdlFinish.color, m.id, 1, hZ);
         } else if (isDrawer) {
           const stepY = (frontY1 - frontY0) / div;
@@ -2181,7 +2201,13 @@
           const hyTop = frontY1 - 6;
           addQuad([[fx + 0.4, hyTop, midZ - 8], [fx + 0.4, hyTop, midZ + 8], [fx + 0.4, hyTop + 1.5, midZ + 8], [fx + 0.4, hyTop + 1.5, midZ - 8]], hdlFinish.color, hdlFinish.color, m.id, 1, hZ);
           addQuad([[fx, frontY0, z0], [fx, frontY0, z1], [fx, midY, z1], [fx, midY, z0]], cabFinish.front, strokeColor, m.id, 1, dZ);
-          const hyBot = frontY0 + (midY - frontY0) * 0.65;
+          for (let s = 0; s < 3; s++) {
+            const sy = frontY0 + 6 + s * 6;
+            if (sy + 2.2 < midY - 8) {
+              addQuad([[fx + 0.3, sy, z0 + 6], [fx + 0.3, sy, z1 - 6], [fx + 0.3, sy + 2.2, z1 - 6], [fx + 0.3, sy + 2.2, z0 + 6]], "#1e293b", strokeColor, m.id, 1, hZ);
+            }
+          }
+          const hyBot = midY - 6;
           addQuad([[fx + 0.4, hyBot, midZ - 8], [fx + 0.4, hyBot, midZ + 8], [fx + 0.4, hyBot + 1.5, midZ + 8], [fx + 0.4, hyBot + 1.5, midZ - 8]], hdlFinish.color, hdlFinish.color, m.id, 1, hZ);
         } else if (isDrawer) {
           const stepY = (frontY1 - frontY0) / div;
@@ -2690,6 +2716,12 @@
           ctx.moveTo(rx, midY);
           ctx.lineTo(rx + rw, midY);
           ctx.stroke();
+          ctx.fillStyle = "#334155";
+          const botH = (ry + rh - toeH) - midY;
+          for (let s = 1; s <= 3; s++) {
+            const sy = midY + (botH * s) / 4;
+            ctx.fillRect(rx + 6 * scale, sy, Math.max(4, rw - 12 * scale), Math.max(1.5, 2 * scale));
+          }
         }
       }
 
