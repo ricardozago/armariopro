@@ -1855,12 +1855,24 @@
             addBox(midX - 1, y1 + ctH + 14, z0 + 15, midX + 1, y1 + ctH + 19, z0 + 17, { top: "#e2e8f0", front: "#cbd5e1", side: "#94a3b8", stroke: "#475569" }, m.id);
           }
           if (m.type === "base_cooktop" || m.type === "base_cooktop_combo") {
-            addBox(x0 + 12, y1 + ctH, z0 + 8, x1 - 12, y1 + ctH + 1.5, z1 - 8, {
+            const rot90 = m.type === "base_cooktop_combo";
+            const midX = (x0 + x1) / 2;
+            const cx0 = rot90 ? midX - Math.min(22, (x1 - x0) * 0.28) : x0 + 12;
+            const cx1 = rot90 ? midX + Math.min(22, (x1 - x0) * 0.28) : x1 - 12;
+            const cz0 = rot90 ? z0 + 4 : z0 + 8;
+            const cz1 = rot90 ? z1 - 4 : z1 - 8;
+            const cBox = addBox(cx0, y1 + ctH, cz0, cx1, y1 + ctH + 1.5, cz1, {
               top: "#111827",
               front: "#1f2937",
               side: "#111827",
               stroke: "#000"
             }, m.id, ctTopZ);
+            const cTopZ = cBox && cBox.top ? cBox.top.avgZ + 0.05 : ctTopZ;
+            [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]].forEach(([fx, fz]) => {
+              const bx = cx0 + (cx1 - cx0) * fx;
+              const bz = cz0 + (cz1 - cz0) * fz;
+              addQuad([[bx - 4, y1 + ctH + 1.6, bz - 4], [bx + 4, y1 + ctH + 1.6, bz - 4], [bx + 4, y1 + ctH + 1.6, bz + 4], [bx - 4, y1 + ctH + 1.6, bz + 4]], "#374151", "#6b7280", m.id, 1, cTopZ);
+            });
           }
         } else {
           const ctBox = addBox(x0, y1, z0, x1 + overhang, y1 + ctH, z1, {
@@ -1890,12 +1902,24 @@
             addBox(x0 + 15, y1 + ctH + 14, midZ - 1, x0 + 17, y1 + ctH + 19, midZ + 1, { top: "#e2e8f0", front: "#cbd5e1", side: "#94a3b8", stroke: "#475569" }, m.id);
           }
           if (m.type === "base_cooktop" || m.type === "base_cooktop_combo") {
-            addBox(x0 + 8, y1 + ctH, z0 + 12, x1 - 8, y1 + ctH + 1.5, z1 - 12, {
+            const rot90 = m.type === "base_cooktop_combo";
+            const midZ = (z0 + z1) / 2;
+            const cx0 = rot90 ? x0 + 4 : x0 + 8;
+            const cx1 = rot90 ? x1 - 4 : x1 - 8;
+            const cz0 = rot90 ? midZ - Math.min(22, (z1 - z0) * 0.28) : z0 + 12;
+            const cz1 = rot90 ? midZ + Math.min(22, (z1 - z0) * 0.28) : z1 - 12;
+            const cBox = addBox(cx0, y1 + ctH, cz0, cx1, y1 + ctH + 1.5, cz1, {
               top: "#111827",
               front: "#1f2937",
               side: "#111827",
               stroke: "#000"
             }, m.id, ctTopZ);
+            const cTopZ = cBox && cBox.top ? cBox.top.avgZ + 0.05 : ctTopZ;
+            [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]].forEach(([fx, fz]) => {
+              const bx = cx0 + (cx1 - cx0) * fx;
+              const bz = cz0 + (cz1 - cz0) * fz;
+              addQuad([[bx - 4, y1 + ctH + 1.6, bz - 4], [bx + 4, y1 + ctH + 1.6, bz - 4], [bx + 4, y1 + ctH + 1.6, bz + 4], [bx - 4, y1 + ctH + 1.6, bz + 4]], "#374151", "#6b7280", m.id, 1, cTopZ);
+            });
           }
         }
       }
@@ -2586,6 +2610,14 @@
         ctx.lineTo(rx + rw / 2, ry + rh * 0.35);
         ctx.stroke();
       } else if (m.type === "base_cooktop" || m.type === "base_cooktop_combo") {
+        if (m.type === "base_cooktop_combo") {
+          const pw = Math.min(rw * 0.6, rh * 0.8);
+          const ph = rh * 0.82;
+          const px = rx + (rw - pw) / 2;
+          const py = ry + (rh - ph) / 2;
+          ctx.strokeStyle = "#1e293b";
+          ctx.strokeRect(px, py, pw, ph);
+        }
         ctx.fillStyle = "#1e293b";
         const r = Math.min(rw, rh) * 0.12;
         [[0.3, 0.3], [0.7, 0.3], [0.3, 0.7], [0.7, 0.7]].forEach(([fx, fy]) => {
