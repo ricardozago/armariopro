@@ -1856,12 +1856,12 @@
           }
           if (m.type === "base_cooktop" || m.type === "base_cooktop_combo") {
             const is2Burner = m.type === "base_cooktop_combo";
-            const midX = (x0 + x1) / 2;
-            const halfW = Math.min(15, (x1 - x0) * 0.22);
-            const cx0 = is2Burner ? midX - halfW : x0 + 12;
-            const cx1 = is2Burner ? midX + halfW : x1 - 12;
-            const cz0 = is2Burner ? z0 + 4 : z0 + 8;
-            const cz1 = is2Burner ? z1 - 4 : z1 - 8;
+            const midZ = (z0 + z1) / 2;
+            const halfD = Math.min(15, (z1 - z0) * 0.25);
+            const cx0 = is2Burner ? x0 + 8 : x0 + 12;
+            const cx1 = is2Burner ? x1 - 8 : x1 - 12;
+            const cz0 = is2Burner ? midZ - halfD : z0 + 8;
+            const cz1 = is2Burner ? midZ + halfD : z1 - 8;
             const cBox = addBox(cx0, y1 + ctH, cz0, cx1, y1 + ctH + 1.5, cz1, {
               top: "#111827",
               front: "#1f2937",
@@ -1870,7 +1870,7 @@
             }, m.id, ctTopZ);
             const cTopZ = cBox && cBox.top ? cBox.top.avgZ + 0.05 : ctTopZ;
             const burners = is2Burner
-              ? [[0.5, 0.3], [0.5, 0.7]]
+              ? [[0.3, 0.5], [0.7, 0.5]]
               : [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]];
             burners.forEach(([fx, fz]) => {
               const bx = cx0 + (cx1 - cx0) * fx;
@@ -1907,12 +1907,12 @@
           }
           if (m.type === "base_cooktop" || m.type === "base_cooktop_combo") {
             const is2Burner = m.type === "base_cooktop_combo";
-            const midZ = (z0 + z1) / 2;
-            const halfW = Math.min(15, (z1 - z0) * 0.22);
-            const cx0 = is2Burner ? x0 + 4 : x0 + 8;
-            const cx1 = is2Burner ? x1 - 4 : x1 - 8;
-            const cz0 = is2Burner ? midZ - halfW : z0 + 12;
-            const cz1 = is2Burner ? midZ + halfW : z1 - 12;
+            const midX = (x0 + x1) / 2;
+            const halfD = Math.min(15, (x1 - x0) * 0.25);
+            const cx0 = is2Burner ? midX - halfD : x0 + 8;
+            const cx1 = is2Burner ? midX + halfD : x1 - 8;
+            const cz0 = is2Burner ? z0 + 8 : z0 + 12;
+            const cz1 = is2Burner ? z1 - 8 : z1 - 12;
             const cBox = addBox(cx0, y1 + ctH, cz0, cx1, y1 + ctH + 1.5, cz1, {
               top: "#111827",
               front: "#1f2937",
@@ -1921,7 +1921,7 @@
             }, m.id, ctTopZ);
             const cTopZ = cBox && cBox.top ? cBox.top.avgZ + 0.05 : ctTopZ;
             const burners = is2Burner
-              ? [[0.3, 0.5], [0.7, 0.5]]
+              ? [[0.5, 0.3], [0.5, 0.7]]
               : [[0.28, 0.28], [0.72, 0.28], [0.28, 0.72], [0.72, 0.72]];
             burners.forEach(([fx, fz]) => {
               const bx = cx0 + (cx1 - cx0) * fx;
@@ -2622,11 +2622,11 @@
         const r = Math.min(rw, rh) * 0.12;
         if (m.type === "base_cooktop_combo") {
           const isWallA = m.wall === "A";
-          const pw = isWallA ? Math.min(rw * 0.45, rh * 0.55) : rw * 0.82;
-          const ph = isWallA ? rh * 0.82 : Math.min(rh * 0.45, rw * 0.55);
+          const pw = isWallA ? rw * 0.8 : Math.min(rh * 0.45, rw * 0.5);
+          const ph = isWallA ? Math.min(rw * 0.45, rh * 0.5) : rh * 0.8;
           ctx.strokeStyle = "#1e293b";
           ctx.strokeRect(rx + (rw - pw) / 2, ry + (rh - ph) / 2, pw, ph);
-          const pts = isWallA ? [[0.5, 0.3], [0.5, 0.7]] : [[0.3, 0.5], [0.7, 0.5]];
+          const pts = isWallA ? [[0.3, 0.5], [0.7, 0.5]] : [[0.5, 0.3], [0.5, 0.7]];
           pts.forEach(([fx, fy]) => {
             ctx.beginPath();
             ctx.arc(rx + rw * fx, ry + rh * fy, r, 0, Math.PI * 2);
