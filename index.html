@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArmárioPro — Projetista de Cozinha Planejada</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="7" rx="1"/>
+          <rect x="3" y="13" width="18" height="8" rx="1"/>
+          <line x1="12" y1="3" x2="12" y2="10"/>
+          <line x1="9" y1="13" x2="9" y2="21"/>
+          <line x1="15" y1="13" x2="15" y2="21"/>
+        </svg>
+      </div>
+      <div>
+        <h1>ArmárioPro</h1>
+        <span class="subtitle" data-i18n="subtitle">Projetista de Cozinha Planejada</span>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="control-group">
+        <label for="presetSelect" data-i18n="presetLabel">Modelo:</label>
+        <select id="presetSelect">
+          <option value="l_classic" data-i18n="presetLClassic">Cozinha em L Clássica (300×220 cm)</option>
+          <option value="linear_compact" data-i18n="presetLinearCompact">Linear Compacta (240 cm)</option>
+          <option value="linear_full" data-i18n="presetLinearFull">Linear Completa (340 cm)</option>
+          <option value="empty_l" data-i18n="presetEmptyL">Em L Vazia</option>
+          <option value="empty_linear" data-i18n="presetEmptyLinear">Linear Vazia</option>
+        </select>
+      </div>
+
+      <div class="segmented" role="group" aria-label="Formato da Cozinha">
+        <button id="btnLayoutLinear" class="seg-btn" data-layout="linear" data-i18n="layoutLinear">Linear (Normal)</button>
+        <button id="btnLayoutL" class="seg-btn active" data-layout="L" data-i18n="layoutL">Em L (Canto)</button>
+      </div>
+
+      <div class="segmented" role="group" aria-label="Modo de Visualização">
+        <button class="seg-btn view-btn active" data-view="3d" data-i18n="view3d">3D Interativo</button>
+        <button class="seg-btn view-btn" data-view="plan" data-i18n="viewPlan">Planta Baixa</button>
+        <button class="seg-btn view-btn" data-view="front" data-i18n="viewFront">Elevação Frontal</button>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="segmented small" role="group" aria-label="Idioma / Language">
+        <button id="btnLangPt" class="seg-btn active" data-lang="pt">PT</button>
+        <button id="btnLangEn" class="seg-btn" data-lang="en">EN</button>
+      </div>
+      <button id="btnExportJson" class="btn btn-secondary" title="Baixar projeto em JSON" data-i18n="btnExport" data-i18n-title="btnExportTitle">Exportar</button>
+      <label class="btn btn-secondary file-btn" title="Carregar projeto JSON" data-i18n-title="btnImportTitle">
+        <span data-i18n="btnImport">Importar</span>
+        <input type="file" id="inputImportJson" accept=".json" hidden />
+      </label>
+      <button id="btnPrint" class="btn btn-primary" title="Imprimir ficha técnica" data-i18n="btnPrint" data-i18n-title="btnPrintTitle">Imprimir / PDF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div id="printSummaryHeader" class="print-only"></div>
+    <div id="printOverviewViews" class="print-only"></div>
+    <!-- Left Sidebar: Dimensions, Finishes & Component Catalog -->
+    <aside class="sidebar-left">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="catalog" data-i18n="tabCatalog">Componentes</button>
+        <button class="tab-btn" data-tab="dimensions" data-i18n="tabDimensions">Medidas & Cores</button>
+      </div>
+
+      <!-- Tab: Catalog -->
+      <div id="tab-catalog" class="tab-panel active">
+        <div class="target-wall-bar">
+          <span data-i18n="addTo">Adicionar na:</span>
+          <div class="segmented small">
+            <button id="targetWallA" class="seg-btn active" data-wall="A" data-i18n="wallAMain">Parede A (Principal)</button>
+            <button id="targetWallB" class="seg-btn" data-wall="B" data-i18n="wallBReturn">Parede B (Retorno)</button>
+          </div>
+        </div>
+
+        <section class="catalog-section">
+          <h3 data-i18n="catBase">Balcões Inferiores</h3>
+          <div class="catalog-grid">
+            <button class="cat-item" data-type="base_doors">
+              <span class="cat-title" data-i18n="mod_base_doors">Balcão Portas</span>
+              <span class="cat-meta">80 × 86 × 60 cm</span>
+            </button>
+            <button class="cat-item" data-type="base_drawers">
+              <span class="cat-title" data-i18n="mod_base_drawers">Gaveteiro (4G)</span>
+              <span class="cat-meta">60 × 86 × 60 cm</span>
+            </button>
+            <button class="cat-item" data-type="base_sink">
+              <span class="cat-title" data-i18n="mod_base_sink">Balcão Pia / Cuba</span>
+              <span class="cat-meta">120 × 86 × 60 cm</span>
+            </button>
+            <button class="cat-item" data-type="base_cooktop">
+              <span class="cat-title" data-i18n="mod_base_cooktop">Balcão Cooktop</span>
+              <span class="cat-meta">80 × 86 × 60 cm</span>
+            </button>
+            <button class="cat-item" data-type="base_corner" id="btnAddCorner">
+              <span class="cat-title" data-i18n="mod_base_corner">Canto em L</span>
+              <span class="cat-meta">90 × 86 × 60 cm</span>
+            </button>
+            <button class="cat-item" data-type="base_spice">
+              <span class="cat-title" data-i18n="mod_base_spice">Porta-Temperos</span>
+              <span class="cat-meta">20 × 86 × 60 cm</span>
+            </button>
+            <button class="cat-item" data-type="base_towel">
+              <span class="cat-title" data-i18n="mod_base_towel">Porta-Pano de Prato</span>
+              <span class="cat-meta">15 × 86 × 60 cm</span>
+            </button>
+            <button class="cat-item" data-type="base_cooktop_combo">
+              <span class="cat-title" data-i18n="mod_base_cooktop_combo">Cooktop Basc. + Gaveta</span>
+              <span class="cat-meta">80 × 86 × 60 cm</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="catalog-section">
+          <h3 data-i18n="catUpper">Armários Aéreos</h3>
+          <div class="catalog-grid">
+            <button class="cat-item" data-type="upper_doors">
+              <span class="cat-title" data-i18n="mod_upper_doors">Aéreo Portas</span>
+              <span class="cat-meta">80 × 70 × 35 cm</span>
+            </button>
+            <button class="cat-item" data-type="upper_flip">
+              <span class="cat-title" data-i18n="mod_upper_flip">Aéreo Basculante</span>
+              <span class="cat-meta">80 × 45 × 35 cm</span>
+            </button>
+            <button class="cat-item" data-type="upper_hood">
+              <span class="cat-title" data-i18n="mod_upper_hood">Depurador / Coifa</span>
+              <span class="cat-meta">80 × 40 × 45 cm</span>
+            </button>
+            <button class="cat-item" data-type="upper_fridge">
+              <span class="cat-title" data-i18n="mod_upper_fridge">Aéreo Geladeira</span>
+              <span class="cat-meta">75 × 35 × 55 cm</span>
+            </button>
+            <button class="cat-item" data-type="upper_shelves">
+              <span class="cat-title" data-i18n="mod_upper_shelves">Prateleiras (3 Níveis)</span>
+              <span class="cat-meta">80 × 70 × 28 cm</span>
+            </button>
+            <button class="cat-item" data-type="upper_microwave">
+              <span class="cat-title" data-i18n="mod_upper_microwave">Aéreo Micro-ondas</span>
+              <span class="cat-meta">65 × 85 × 42 cm</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="catalog-section">
+          <h3 data-i18n="catTall">Colunas & Eletros</h3>
+          <div class="catalog-grid">
+            <button class="cat-item" data-type="tall_oven">
+              <span class="cat-title" data-i18n="mod_tall_oven">Torre Quente</span>
+              <span class="cat-meta">70 × 220 × 60 cm</span>
+            </button>
+            <button class="cat-item" data-type="tall_pantry">
+              <span class="cat-title" data-i18n="mod_tall_pantry">Paneleiro Alto</span>
+              <span class="cat-meta">50 × 220 × 60 cm</span>
+            </button>
+            <button class="cat-item" data-type="appliance_fridge">
+              <span class="cat-title" data-i18n="mod_appliance_fridge">Espaço Geladeira</span>
+              <span class="cat-meta">75 × 180 × 70 cm</span>
+            </button>
+            <button class="cat-item" data-type="tall_broom">
+              <span class="cat-title" data-i18n="mod_tall_broom">Vassoureiro Deslizante</span>
+              <span class="cat-meta">25 × 220 × 60 cm</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="catalog-section">
+          <h3 data-i18n="catOpenings">Aberturas (Sem Armário)</h3>
+          <div class="catalog-grid">
+            <button class="cat-item" data-type="wall_window">
+              <span class="cat-title" data-i18n="mod_wall_window">Janela</span>
+              <span class="cat-meta">120 × 100 cm</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="helper-box" data-i18n-html="helperTip">
+          <strong>Dica:</strong> Clique em qualquer módulo no desenho para editar suas medidas, ou use o botão "Alinhar em sequência" no inspetor.
+        </div>
+      </div>
+
+      <!-- Tab: Dimensions & Materials -->
+      <div id="tab-dimensions" class="tab-panel">
+        <section class="form-section">
+          <h3 data-i18n="secWallDims">Dimensões das Paredes (cm)</h3>
+          <div class="field-row">
+            <label for="wallALength" data-i18n="wallAMain">Parede A (Principal)</label>
+            <input type="number" id="wallALength" min="120" max="600" step="5" />
+          </div>
+          <div class="field-row" id="wallBFieldRow">
+            <label for="wallBLength" data-i18n="wallBLReturn">Parede B (Retorno em L)</label>
+            <input type="number" id="wallBLength" min="100" max="500" step="5" />
+          </div>
+          <div class="field-row">
+            <label for="ceilingHeight" data-i18n="ceilingHeight">Altura do Teto / Pé-direito (cm)</label>
+            <input type="number" id="ceilingHeight" min="200" max="400" step="1" />
+          </div>
+          <div class="field-row">
+            <label class="checkbox-pill">
+              <input type="checkbox" id="ceilingFiller" />
+              <span data-i18n="ceilingFillerLabel">Enchimento até o teto (Fechamento)</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h3 data-i18n="secCabinetStd">Padrões de Marcenaria (cm)</h3>
+          <div class="field-row">
+            <label for="baseHeight" data-i18n="baseHeight">Altura Bancada (c/ tampo)</label>
+            <input type="number" id="baseHeight" min="75" max="105" step="1" />
+          </div>
+          <div class="field-row">
+            <label for="baseDepth" data-i18n="baseDepth">Profundidade Balcão</label>
+            <input type="number" id="baseDepth" min="45" max="75" step="1" />
+          </div>
+          <div class="field-row">
+            <label for="toeKick" data-i18n="toeKick">Rodapé / Sóculo</label>
+            <input type="number" id="toeKick" min="8" max="20" step="1" />
+          </div>
+          <div class="field-row">
+            <label for="backsplashGap" data-i18n="backsplashGap">Vão Bancada → Aéreo</label>
+            <input type="number" id="backsplashGap" min="45" max="80" step="1" />
+          </div>
+          <div class="field-row">
+            <label for="upperDepth" data-i18n="upperDepth">Profundidade Aéreo</label>
+            <input type="number" id="upperDepth" min="25" max="45" step="1" />
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h3 data-i18n="secFinishes">Acabamentos</h3>
+          <div class="field-row">
+            <label for="finishCabinet" data-i18n="finishCabinet">Cor do MDF (Portas)</label>
+            <select id="finishCabinet">
+              <option value="branco" data-i18n="fin_cab_branco">Branco TX</option>
+              <option value="freijo" data-i18n="fin_cab_freijo">Freijó Natural</option>
+              <option value="grafite" data-i18n="fin_cab_grafite">Grafite Fosco</option>
+              <option value="salvia" data-i18n="fin_cab_salvia">Verde Sálvia</option>
+              <option value="petroleo" data-i18n="fin_cab_petroleo">Azul Petróleo</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="finishCounter" data-i18n="finishCounter">Bancada / Tampo</label>
+            <select id="finishCounter">
+              <option value="sao_gabriel" data-i18n="fin_cnt_sao_gabriel">Granito São Gabriel</option>
+              <option value="quartzo_branco" data-i18n="fin_cnt_quartzo_branco">Quartzo Branco</option>
+              <option value="cinza_urbano" data-i18n="fin_cnt_cinza_urbano">Cinza Urbano</option>
+              <option value="calacata" data-i18n="fin_cnt_calacata">Mármore Calacata</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="finishHandle" data-i18n="finishHandle">Puxadores</label>
+            <select id="finishHandle">
+              <option value="perfil_alu" data-i18n="fin_hdl_perfil_alu">Perfil Alumínio</option>
+              <option value="preto" data-i18n="fin_hdl_preto">Alça Preto Fosco</option>
+              <option value="dourado" data-i18n="fin_hdl_dourado">Alça Dourado</option>
+              <option value="cava" data-i18n="fin_hdl_cava">Cava / Sem Puxador</option>
+            </select>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Center Viewport -->
+    <section class="viewport-area mobile-active">
+      <div class="viewport-toolbar">
+        <div class="status-pills" id="wallStatusPills"></div>
+        <div class="viewport-controls">
+          <div id="frontWallSelector" class="segmented small hidden">
+            <button class="seg-btn active" data-front-wall="A" data-i18n="wallA">Parede A</button>
+            <button class="seg-btn" data-front-wall="B" data-i18n="wallB">Parede B</button>
+          </div>
+          <label class="checkbox-pill">
+            <input type="checkbox" id="toggleDimensions" checked />
+            <span data-i18n="dimsToggle">Cotas (cm)</span>
+          </label>
+          <label class="checkbox-pill">
+            <input type="checkbox" id="toggleOpenDoors" />
+            <span data-i18n="openDoorsToggle">Abrir Portas</span>
+          </label>
+          <button id="btnZoomOut" class="icon-btn" title="Diminuir zoom" data-i18n-title="zoomOutTitle">−</button>
+          <button id="btnZoomIn" class="icon-btn" title="Aumentar zoom" data-i18n-title="zoomInTitle">+</button>
+          <button id="btnResetCamera" class="btn btn-secondary small" data-i18n="btnCenter">Centralizar</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="mainCanvas"></canvas>
+        <div class="canvas-hint" id="canvasHint">
+          Arraste para girar o 3D • Roda do mouse para zoom • Clique em um módulo para editar
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Sidebar: Module Inspector & Summary -->
+    <aside class="sidebar-right">
+      <div class="inspector-card">
+        <div class="card-header">
+          <h3 data-i18n="selectedModule">Módulo Selecionado</h3>
+          <button id="btnAutoPack" class="btn-link" title="Organizar módulos lado a lado sem sobreposição" data-i18n="btnAutoPack" data-i18n-title="btnAutoPackTitle">Alinhar fila</button>
+        </div>
+        <div id="inspectorEmpty" class="empty-state" data-i18n="inspectorEmpty">
+          Clique em um armário no projeto ou adicione um novo componente à esquerda para editar suas medidas.
+        </div>
+        <div id="inspectorForm" class="inspector-form hidden">
+          <div class="field-row">
+            <label for="modName" data-i18n="modName">Nome / Descrição</label>
+            <input type="text" id="modName" />
+          </div>
+          <div class="field-grid-2">
+            <div class="field-row">
+              <label for="modWall" data-i18n="modWall">Parede</label>
+              <select id="modWall">
+                <option value="A" data-i18n="wallA">Parede A</option>
+                <option value="B" data-i18n="wallB">Parede B</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label for="modX" data-i18n="modX">Posição X (cm)</label>
+              <input type="number" id="modX" min="0" max="600" step="1" />
+            </div>
+          </div>
+          <div class="field-grid-3">
+            <div class="field-row">
+              <label for="modWidth" data-i18n="modWidth">Largura</label>
+              <input type="number" id="modWidth" min="20" max="240" step="1" />
+            </div>
+            <div class="field-row">
+              <label for="modHeight" data-i18n="modHeight">Altura</label>
+              <input type="number" id="modHeight" min="25" max="260" step="1" />
+            </div>
+            <div class="field-row">
+              <label for="modDepth" data-i18n="modDepth">Profund.</label>
+              <input type="number" id="modDepth" min="20" max="90" step="1" />
+            </div>
+          </div>
+          <div class="field-grid-2" id="modExtraRow">
+            <div class="field-row">
+              <label for="modDivisions" data-i18n="modDivisions">Portas / Gavetas</label>
+              <input type="number" id="modDivisions" min="1" max="6" step="1" />
+            </div>
+            <div class="field-row">
+              <label for="modElevation" data-i18n="modElevation">Elevação Y (cm)</label>
+              <input type="number" id="modElevation" min="0" max="240" step="1" />
+            </div>
+          </div>
+          <div class="field-row hidden" id="modCornerRow">
+            <label for="modCornerReturn" data-i18n="modCornerReturn">Largura em L — Parede B (cm)</label>
+            <input type="number" id="modCornerReturn" min="60" max="220" step="1" />
+          </div>
+          <div class="field-row hidden" id="modFlipRow">
+            <label class="checkbox-pill">
+              <input type="checkbox" id="modFlip" />
+              <span data-i18n="modFlipLabel">Inverter lado interno (Esq. ↔ Dir.)</span>
+            </label>
+          </div>
+          <div class="inspector-actions">
+            <button id="btnSnapNext" class="btn btn-secondary small" data-i18n="btnSnapLeft">Encostar à Esq.</button>
+            <button id="btnDuplicateMod" class="btn btn-secondary small" data-i18n="btnDuplicate">Duplicar</button>
+            <button id="btnDeleteMod" class="btn btn-danger small" data-i18n="btnDelete">Excluir</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bom-card">
+        <div class="card-header">
+          <h3 data-i18n="bomTitle">Lista de Componentes</h3>
+          <span id="bomSummaryBadge" class="badge">0 itens</span>
+        </div>
+        <div id="bomWarnings" class="warnings-box hidden"></div>
+        <div class="bom-table-wrap">
+          <table class="bom-table">
+            <thead>
+              <tr>
+                <th data-i18n="colModule">Módulo</th>
+                <th data-i18n="colWall">Par.</th>
+                <th class="print-col" data-i18n="colPos">Pos. X / Y</th>
+                <th data-i18n="colDims">L×A×P (cm)</th>
+              </tr>
+            </thead>
+            <tbody id="bomTableBody"></tbody>
+          </table>
+        </div>
+        <div class="bom-footer" id="bomFooter"></div>
+      </div>
+    </aside>
+    <div id="printModulePages" class="print-only"></div>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Navegação Mobile">
+    <button type="button" class="mobile-nav-btn active" data-mobile-pane="viewport" data-i18n="navCanvas">Desenho</button>
+    <button type="button" class="mobile-nav-btn" data-mobile-pane="left" data-i18n="navCatalog">Componentes</button>
+    <button type="button" class="mobile-nav-btn" data-mobile-pane="right">
+      <span data-i18n="navInspector">Inspetor</span> <span id="mobileSelBadge" class="mobile-badge hidden">•</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
