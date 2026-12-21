@@ -2,6 +2,10 @@
 
 Aplicação web interativa para projetar armários de cozinha planejados em formato **Linear (normal)** ou **em L (canto)**, com medidas em centímetros, cotas estilo planta arquitetônica, visualização 3D interativa, planta baixa, elevação frontal, bloqueio de janelas e exportação de ficha técnica em PDF (móvel por móvel).
 
+[![ArmárioPro](armariopro.jpg)](https://ricardozago.github.io/armariopro/)
+
+🔗 **Acesse online:** https://ricardozago.github.io/armariopro/
+
 ## Funcionalidades
 
 - **Formatos, Idioma e Modelos Prontos**
