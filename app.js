@@ -1908,11 +1908,11 @@
         const fz = z1 + 0.3;
         if (isCooktopCombo) {
           const midY = (frontY0 + frontY1) / 2;
-          // Top basculante tilted open
-          const th = frontY1 - midY - 0.5;
-          const oz = fz + th * Math.sin(1.0);
-          const oy = frontY1 - th * Math.cos(1.0);
-          addQuad([[x0 + 1, oy, oz], [x1 - 1, oy, oz], [x1 - 1, frontY1, fz], [x0 + 1, frontY1, fz]], cabFinish.front, strokeColor, m.id);
+          // Top basculante hinged at bottom (midY), opening top-to-bottom
+          const th = frontY1 - midY;
+          const oz = fz + th * Math.sin(0.95);
+          const oy = midY + th * Math.cos(0.95);
+          addQuad([[x0, midY, fz], [x1, midY, fz], [x1, oy, oz], [x0, oy, oz]], cabFinish.front, strokeColor, m.id);
           // Bottom drawer pulled out (fruteira ventilada)
           const pull = 22;
           addBox(x0 + 2, frontY0 + 1, z1 - 10, x1 - 2, midY - 2, z1 + pull - 1, { top: "#f1f5f9", front: cabFinish.front, side: "#e2e8f0", stroke: strokeColor }, m.id);
@@ -2001,10 +2001,10 @@
         const fx = x1 + 0.3;
         if (isCooktopCombo) {
           const midY = (frontY0 + frontY1) / 2;
-          const th = frontY1 - midY - 0.5;
-          const ox = fx + th * Math.sin(1.0);
-          const oy = frontY1 - th * Math.cos(1.0);
-          addQuad([[ox, oy, z0 + 1], [ox, oy, z1 - 1], [fx, frontY1, z1 - 1], [fx, frontY1, z0 + 1]], cabFinish.front, strokeColor, m.id);
+          const th = frontY1 - midY;
+          const ox = fx + th * Math.sin(0.95);
+          const oy = midY + th * Math.cos(0.95);
+          addQuad([[fx, midY, z0], [fx, midY, z1], [ox, oy, z1], [ox, oy, z0]], cabFinish.front, strokeColor, m.id);
           const pull = 22;
           addBox(x1 - 10, frontY0 + 1, z0 + 2, x1 + pull - 1, midY - 2, z1 - 2, { top: "#f1f5f9", front: cabFinish.front, side: "#e2e8f0", stroke: strokeColor }, m.id);
           const dFront = addQuad([[x1 + pull, frontY0, z0], [x1 + pull, frontY0, z1], [x1 + pull, midY - 0.5, z1], [x1 + pull, midY - 0.5, z0]], cabFinish.front, strokeColor, m.id);
