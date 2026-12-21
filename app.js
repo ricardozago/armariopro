@@ -1882,8 +1882,8 @@
       const div = Math.max(1, m.divisions || 1);
       const isDrawer = m.type === "base_drawers";
       const isCooktopCombo = m.type === "base_cooktop_combo";
-      const frontY0 = y0 + toe + 1;
-      const frontY1 = y1 - 1;
+      const frontY0 = y0 + toe;
+      const frontY1 = y1;
 
       if (m.type === "base_towel") {
         // Open niche: no front door
@@ -2083,14 +2083,14 @@
         const dBZ = cornerReturnBox && cornerReturnBox.right ? cornerReturnBox.right.avgZ + 0.05 : null;
         const hBZ = cornerReturnBox && cornerReturnBox.right ? cornerReturnBox.right.avgZ + 0.1 : null;
         if (x1 > innerX + 4) {
-          addQuad([[innerX + 0.5, frontY0, fz], [x1 - 0.5, frontY0, fz], [x1 - 0.5, frontY1, fz], [innerX + 0.5, frontY1, fz]], cabFinish.front, strokeColor, m.id, 1, dAZ);
+          addQuad([[innerX, frontY0, fz], [x1, frontY0, fz], [x1, frontY1, fz], [innerX, frontY1, fz]], cabFinish.front, strokeColor, m.id, 1, dAZ);
           const hx = innerX + 3;
           const hy0 = frontY1 - 18;
           addQuad([[hx, hy0, fz + 0.4], [hx + 1.5, hy0, fz + 0.4], [hx + 1.5, hy0 + 12, fz + 0.4], [hx, hy0 + 12, fz + 0.4]], hdlFinish.color, hdlFinish.color, m.id, 1, hAZ);
         }
         if (cr > m.depth + 4) {
           const fx = x0 + m.depth + 0.3;
-          addQuad([[fx, frontY0, z1 + 0.5], [fx, frontY0, cr - 0.5], [fx, frontY1, cr - 0.5], [fx, frontY1, z1 + 0.5]], cabFinish.front, strokeColor, m.id, 1, dBZ);
+          addQuad([[fx, frontY0, z1], [fx, frontY0, cr], [fx, frontY1, cr], [fx, frontY1, z1]], cabFinish.front, strokeColor, m.id, 1, dBZ);
           const hz = z1 + 3;
           const hy0 = frontY1 - 18;
           addQuad([[fx + 0.4, hy0, hz], [fx + 0.4, hy0, hz + 1.5], [fx + 0.4, hy0 + 12, hz + 1.5], [fx + 0.4, hy0 + 12, hz]], hdlFinish.color, hdlFinish.color, m.id, 1, hBZ);
@@ -2104,9 +2104,9 @@
           const midY = y0 + nicheH;
           const stepX = (x1 - x0) / div;
           for (let i = 0; i < div; i++) {
-            const dx0 = x0 + i * stepX + 0.5;
-            const dx1 = x0 + (i + 1) * stepX - 0.5;
-            addQuad([[dx0, midY + 0.5, fz], [dx1, midY + 0.5, fz], [dx1, frontY1, fz], [dx0, frontY1, fz]], cabFinish.front, strokeColor, m.id, 1, dZ);
+            const dx0 = x0 + i * stepX;
+            const dx1 = x0 + (i + 1) * stepX;
+            addQuad([[dx0, midY, fz], [dx1, midY, fz], [dx1, frontY1, fz], [dx0, frontY1, fz]], cabFinish.front, strokeColor, m.id, 1, dZ);
             const hx = i % 2 === 0 ? dx1 - 4 : dx0 + 3;
             const hy0 = midY + 5;
             const hh = Math.min(12, Math.max(5, frontY1 - midY - 8));
@@ -2119,18 +2119,18 @@
         } else if (isCooktopCombo) {
           const midY = (frontY0 + frontY1) / 2;
           const midX = (x0 + x1) / 2;
-          addQuad([[x0 + 1, midY + 0.5, fz], [x1 - 1, midY + 0.5, fz], [x1 - 1, frontY1, fz], [x0 + 1, frontY1, fz]], cabFinish.front, strokeColor, m.id, 1, dZ);
+          addQuad([[x0, midY, fz], [x1, midY, fz], [x1, frontY1, fz], [x0, frontY1, fz]], cabFinish.front, strokeColor, m.id, 1, dZ);
           const hyTop = frontY1 - 6;
           addQuad([[midX - 8, hyTop, fz + 0.4], [midX + 8, hyTop, fz + 0.4], [midX + 8, hyTop + 1.5, fz + 0.4], [midX - 8, hyTop + 1.5, fz + 0.4]], hdlFinish.color, hdlFinish.color, m.id, 1, hZ);
-          addQuad([[x0 + 1, frontY0, fz], [x1 - 1, frontY0, fz], [x1 - 1, midY - 0.5, fz], [x0 + 1, midY - 0.5, fz]], cabFinish.front, strokeColor, m.id, 1, dZ);
+          addQuad([[x0, frontY0, fz], [x1, frontY0, fz], [x1, midY, fz], [x0, midY, fz]], cabFinish.front, strokeColor, m.id, 1, dZ);
           const hyBot = frontY0 + (midY - frontY0) * 0.65;
           addQuad([[midX - 8, hyBot, fz + 0.4], [midX + 8, hyBot, fz + 0.4], [midX + 8, hyBot + 1.5, fz + 0.4], [midX - 8, hyBot + 1.5, fz + 0.4]], hdlFinish.color, hdlFinish.color, m.id, 1, hZ);
         } else if (isDrawer) {
           const stepY = (frontY1 - frontY0) / div;
           for (let i = 0; i < div; i++) {
             const dy0 = frontY0 + i * stepY;
-            const dy1 = dy0 + stepY - 1;
-            addQuad([[x0 + 1, dy0, fz], [x1 - 1, dy0, fz], [x1 - 1, dy1, fz], [x0 + 1, dy1, fz]], cabFinish.front, strokeColor, m.id, 1, dZ);
+            const dy1 = dy0 + stepY;
+            addQuad([[x0, dy0, fz], [x1, dy0, fz], [x1, dy1, fz], [x0, dy1, fz]], cabFinish.front, strokeColor, m.id, 1, dZ);
             const midX = (x0 + x1) / 2;
             const hy = dy0 + stepY * 0.65;
             addQuad([[midX - 8, hy, fz + 0.4], [midX + 8, hy, fz + 0.4], [midX + 8, hy + 1.5, fz + 0.4], [midX - 8, hy + 1.5, fz + 0.4]], hdlFinish.color, hdlFinish.color, m.id, 1, hZ);
@@ -2138,8 +2138,8 @@
         } else {
           const stepX = (x1 - x0) / div;
           for (let i = 0; i < div; i++) {
-            const dx0 = x0 + i * stepX + 0.5;
-            const dx1 = x0 + (i + 1) * stepX - 0.5;
+            const dx0 = x0 + i * stepX;
+            const dx1 = x0 + (i + 1) * stepX;
             addQuad([[dx0, frontY0, fz], [dx1, frontY0, fz], [dx1, frontY1, fz], [dx0, frontY1, fz]], cabFinish.front, strokeColor, m.id, 1, dZ);
             if (m.type === "base_spice" || m.type === "base_towel") {
               const midX = (dx0 + dx1) / 2;
@@ -2162,9 +2162,9 @@
           const midY = y0 + nicheH;
           const stepZ = (z1 - z0) / div;
           for (let i = 0; i < div; i++) {
-            const dz0 = z0 + i * stepZ + 0.5;
-            const dz1 = z0 + (i + 1) * stepZ - 0.5;
-            addQuad([[fx, midY + 0.5, dz0], [fx, midY + 0.5, dz1], [fx, frontY1, dz1], [fx, frontY1, dz0]], cabFinish.front, strokeColor, m.id, 1, dZ);
+            const dz0 = z0 + i * stepZ;
+            const dz1 = z0 + (i + 1) * stepZ;
+            addQuad([[fx, midY, dz0], [fx, midY, dz1], [fx, frontY1, dz1], [fx, frontY1, dz0]], cabFinish.front, strokeColor, m.id, 1, dZ);
             const hz = i % 2 === 0 ? dz1 - 4 : dz0 + 3;
             const hy0 = midY + 5;
             const hh = Math.min(12, Math.max(5, frontY1 - midY - 8));
@@ -2177,18 +2177,18 @@
         } else if (isCooktopCombo) {
           const midY = (frontY0 + frontY1) / 2;
           const midZ = (z0 + z1) / 2;
-          addQuad([[fx, midY + 0.5, z0 + 1], [fx, midY + 0.5, z1 - 1], [fx, frontY1, z1 - 1], [fx, frontY1, z0 + 1]], cabFinish.front, strokeColor, m.id, 1, dZ);
+          addQuad([[fx, midY, z0], [fx, midY, z1], [fx, frontY1, z1], [fx, frontY1, z0]], cabFinish.front, strokeColor, m.id, 1, dZ);
           const hyTop = frontY1 - 6;
           addQuad([[fx + 0.4, hyTop, midZ - 8], [fx + 0.4, hyTop, midZ + 8], [fx + 0.4, hyTop + 1.5, midZ + 8], [fx + 0.4, hyTop + 1.5, midZ - 8]], hdlFinish.color, hdlFinish.color, m.id, 1, hZ);
-          addQuad([[fx, frontY0, z0 + 1], [fx, frontY0, z1 - 1], [fx, midY - 0.5, z1 - 1], [fx, midY - 0.5, z0 + 1]], cabFinish.front, strokeColor, m.id, 1, dZ);
+          addQuad([[fx, frontY0, z0], [fx, frontY0, z1], [fx, midY, z1], [fx, midY, z0]], cabFinish.front, strokeColor, m.id, 1, dZ);
           const hyBot = frontY0 + (midY - frontY0) * 0.65;
           addQuad([[fx + 0.4, hyBot, midZ - 8], [fx + 0.4, hyBot, midZ + 8], [fx + 0.4, hyBot + 1.5, midZ + 8], [fx + 0.4, hyBot + 1.5, midZ - 8]], hdlFinish.color, hdlFinish.color, m.id, 1, hZ);
         } else if (isDrawer) {
           const stepY = (frontY1 - frontY0) / div;
           for (let i = 0; i < div; i++) {
             const dy0 = frontY0 + i * stepY;
-            const dy1 = dy0 + stepY - 1;
-            addQuad([[fx, dy0, z0 + 1], [fx, dy0, z1 - 1], [fx, dy1, z1 - 1], [fx, dy1, z0 + 1]], cabFinish.front, strokeColor, m.id, 1, dZ);
+            const dy1 = dy0 + stepY;
+            addQuad([[fx, dy0, z0], [fx, dy0, z1], [fx, dy1, z1], [fx, dy1, z0]], cabFinish.front, strokeColor, m.id, 1, dZ);
             const midZ = (z0 + z1) / 2;
             const hy = dy0 + stepY * 0.65;
             addQuad([[fx + 0.4, hy, midZ - 8], [fx + 0.4, hy, midZ + 8], [fx + 0.4, hy + 1.5, midZ + 8], [fx + 0.4, hy + 1.5, midZ - 8]], hdlFinish.color, hdlFinish.color, m.id, 1, hZ);
@@ -2196,8 +2196,8 @@
         } else {
           const stepZ = (z1 - z0) / div;
           for (let i = 0; i < div; i++) {
-            const dz0 = z0 + i * stepZ + 0.5;
-            const dz1 = z0 + (i + 1) * stepZ - 0.5;
+            const dz0 = z0 + i * stepZ;
+            const dz1 = z0 + (i + 1) * stepZ;
             addQuad([[fx, frontY0, dz0], [fx, frontY0, dz1], [fx, frontY1, dz1], [fx, frontY1, dz0]], cabFinish.front, strokeColor, m.id, 1, dZ);
             if (m.type === "base_spice" || m.type === "base_towel") {
               const midZ = (dz0 + dz1) / 2;
