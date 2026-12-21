@@ -1766,8 +1766,10 @@
           addBox(x0 + t, y1 - t, z0 + t, x1 - t, y1, z1, innerFill, m.id);
           // Interior shelves
           if (m.type === "tall_broom") {
-            const topShelfY = Math.min(y1 - 25, y0 + 175);
-            addBox(x0 + t, topShelfY - 0.8, z0 + t, x1 - t, topShelfY + 0.8, z1 - 2, innerFill, m.id);
+            if (m.height >= 195) {
+              const topShelfY = Math.min(y1 - 25, y0 + 175);
+              addBox(x0 + t, topShelfY - 0.8, z0 + t, x1 - t, topShelfY + 0.8, z1 - 2, innerFill, m.id);
+            }
           } else if (m.type !== "base_drawers" && m.type !== "base_spice") {
             const shelfCount = m.tier === "tall" ? 3 : m.height >= 50 ? 1 : 0;
             for (let s = 1; s <= shelfCount; s++) {
@@ -1782,8 +1784,10 @@
           addBox(x0 + t, y0 + toe, z0 + t, x1, y0 + toe + t, z1 - t, innerFill, m.id);
           addBox(x0 + t, y1 - t, z0 + t, x1, y1, z1 - t, innerFill, m.id);
           if (m.type === "tall_broom") {
-            const topShelfY = Math.min(y1 - 25, y0 + 175);
-            addBox(x0 + t, topShelfY - 0.8, z0 + t, x1 - 2, topShelfY + 0.8, z1 - t, innerFill, m.id);
+            if (m.height >= 195) {
+              const topShelfY = Math.min(y1 - 25, y0 + 175);
+              addBox(x0 + t, topShelfY - 0.8, z0 + t, x1 - 2, topShelfY + 0.8, z1 - t, innerFill, m.id);
+            }
           } else if (m.type !== "base_drawers" && m.type !== "base_spice") {
             const shelfCount = m.tier === "tall" ? 3 : m.height >= 50 ? 1 : 0;
             for (let s = 1; s <= shelfCount; s++) {
@@ -1929,9 +1933,11 @@
           addBox(fx0, frontY0 + 2, z1 - 22, fx1, frontY1 - 4, z1 + pull - 1, { top: "#e2e8f0", front: "#f1f5f9", side: "#cbd5e1", stroke: strokeColor }, m.id);
           const bx1 = x0 + (x1 - x0) * (m.flip ? 0.55 : 0.45);
           const bx2 = x0 + (x1 - x0) * (m.flip ? 0.28 : 0.72);
-          addBox(bx1 - 1, frontY0 + 18, z1 + 10, bx1 + 1, frontY0 + 145, z1 + 12, { top: "#b45309", front: "#d97706", side: "#92400e", stroke: "#78350f" }, m.id);
+          const bh1 = Math.min(frontY1 - 10, frontY0 + 145);
+          const bh2 = Math.min(frontY1 - 12, frontY0 + 142);
+          addBox(bx1 - 1, frontY0 + 18, z1 + 10, bx1 + 1, bh1, z1 + 12, { top: "#b45309", front: "#d97706", side: "#92400e", stroke: "#78350f" }, m.id);
           addBox(bx1 - 3, frontY0 + 5, z1 + 4, bx1 + 3, frontY0 + 18, z1 + 18, { top: "#334155", front: "#475569", side: "#1e293b", stroke: "#0f172a" }, m.id);
-          addBox(bx2 - 1, frontY0 + 22, z1 + 22, bx2 + 1, frontY0 + 142, z1 + 24, { top: "#64748b", front: "#94a3b8", side: "#475569", stroke: "#334155" }, m.id);
+          addBox(bx2 - 1, frontY0 + 22, z1 + 22, bx2 + 1, bh2, z1 + 24, { top: "#64748b", front: "#94a3b8", side: "#475569", stroke: "#334155" }, m.id);
           addBox(bx2 - 3.5, frontY0 + 6, z1 + 16, bx2 + 3.5, frontY0 + 22, z1 + 30, { top: "#0284c7", front: "#38bdf8", side: "#0369a1", stroke: "#075985" }, m.id);
           addQuad([[x0 + 0.5, frontY0, z1 + pull], [x1 - 0.5, frontY0, z1 + pull], [x1 - 0.5, frontY1, z1 + pull], [x0 + 0.5, frontY1, z1 + pull]], cabFinish.front, strokeColor, m.id);
         } else if (m.type === "base_spice") {
@@ -2011,9 +2017,11 @@
           addBox(x1 - 22, frontY0 + 2, fz0, x1 + pull - 1, frontY1 - 4, fz1, { top: "#e2e8f0", front: "#f1f5f9", side: "#cbd5e1", stroke: strokeColor }, m.id);
           const bz1 = z0 + (z1 - z0) * (m.flip ? 0.55 : 0.45);
           const bz2 = z0 + (z1 - z0) * (m.flip ? 0.28 : 0.72);
-          addBox(x1 + 10, frontY0 + 18, bz1 - 1, x1 + 12, frontY0 + 145, bz1 + 1, { top: "#b45309", front: "#d97706", side: "#92400e", stroke: "#78350f" }, m.id);
+          const bh1 = Math.min(frontY1 - 10, frontY0 + 145);
+          const bh2 = Math.min(frontY1 - 12, frontY0 + 142);
+          addBox(x1 + 10, frontY0 + 18, bz1 - 1, x1 + 12, bh1, bz1 + 1, { top: "#b45309", front: "#d97706", side: "#92400e", stroke: "#78350f" }, m.id);
           addBox(x1 + 4, frontY0 + 5, bz1 - 3, x1 + 18, frontY0 + 18, bz1 + 3, { top: "#334155", front: "#475569", side: "#1e293b", stroke: "#0f172a" }, m.id);
-          addBox(x1 + 22, frontY0 + 22, bz2 - 1, x1 + 24, frontY0 + 142, bz2 + 1, { top: "#64748b", front: "#94a3b8", side: "#475569", stroke: "#334155" }, m.id);
+          addBox(x1 + 22, frontY0 + 22, bz2 - 1, x1 + 24, bh2, bz2 + 1, { top: "#64748b", front: "#94a3b8", side: "#475569", stroke: "#334155" }, m.id);
           addBox(x1 + 16, frontY0 + 6, bz2 - 3.5, x1 + 30, frontY0 + 22, bz2 + 3.5, { top: "#0284c7", front: "#38bdf8", side: "#0369a1", stroke: "#075985" }, m.id);
           addQuad([[x1 + pull, frontY0, z0 + 0.5], [x1 + pull, frontY0, z1 - 0.5], [x1 + pull, frontY1, z1 - 0.5], [x1 + pull, frontY1, z0 + 0.5]], cabFinish.front, strokeColor, m.id);
         } else if (m.type === "base_spice") {
