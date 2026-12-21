@@ -1893,16 +1893,16 @@
         const cosO = Math.cos(1.22);
         const sinO = Math.sin(1.22);
         if (x1 > innerX + 4) {
-          const dw = x1 - innerX - 1;
-          const ox = innerX + 0.5 + dw * cosO;
+          const dw = x1 - innerX;
+          const ox = x1 - dw * cosO;
           const oz = z1 + dw * sinO;
-          addQuad([[innerX + 0.5, frontY0, z1], [ox, frontY0, oz], [ox, frontY1, oz], [innerX + 0.5, frontY1, z1]], cabFinish.front, strokeColor, m.id);
+          addQuad([[ox, frontY0, oz], [x1, frontY0, z1], [x1, frontY1, z1], [ox, frontY1, oz]], cabFinish.front, strokeColor, m.id);
         }
         if (cr > m.depth + 4) {
-          const dw = cr - m.depth - 1;
+          const dw = cr - m.depth;
           const ox = x0 + m.depth + dw * sinO;
-          const oz = z1 + 0.5 + dw * cosO;
-          addQuad([[x0 + m.depth, frontY0, z1 + 0.5], [ox, frontY0, oz], [ox, frontY1, oz], [x0 + m.depth, frontY1, z1 + 0.5]], cabFinish.front, strokeColor, m.id);
+          const oz = cr - dw * cosO;
+          addQuad([[ox, frontY0, oz], [x0 + m.depth, frontY0, cr], [x0 + m.depth, frontY1, cr], [ox, frontY1, oz]], cabFinish.front, strokeColor, m.id);
         }
       } else if (openDoors && m.wall === "A") {
         const fz = z1 + 0.3;
