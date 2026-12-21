@@ -44,7 +44,7 @@
       mod_base_corner: "Canto em L",
       mod_base_spice: "Porta-Temperos",
       mod_base_towel: "Porta-Pano de Prato",
-      mod_base_cooktop_combo: "Cooktop Basc. + Gaveta",
+      mod_base_cooktop_combo: "Cooktop 2 Gavetas (Fruteira)",
       mod_upper_doors: "Aéreo Portas",
       mod_upper_flip: "Aéreo Basculante",
       mod_upper_hood: "Depurador / Coifa",
@@ -189,7 +189,7 @@
       mod_base_corner: "L-Corner Base",
       mod_base_spice: "Pull-Out Spice Rack",
       mod_base_towel: "Dish Towel Rack",
-      mod_base_cooktop_combo: "Cooktop Tilt + Drawer",
+      mod_base_cooktop_combo: "Cooktop 2 Drawers (Fruit)",
       mod_upper_doors: "Wall Doors",
       mod_upper_flip: "Lift-Up Wall",
       mod_upper_hood: "Range Hood",
@@ -417,8 +417,8 @@
       hasCounter: true
     },
     base_cooktop_combo: {
-      name: "Cooktop Basc. + Gaveta",
-      nameEn: "Cooktop Tilt + Drawer",
+      name: "Cooktop 2 Gavetas (Fruteira)",
+      nameEn: "Cooktop 2 Drawers (Fruit)",
       tier: "base",
       width: 80,
       height: 86,
@@ -1908,13 +1908,12 @@
         const fz = z1 + 0.3;
         if (isCooktopCombo) {
           const midY = (frontY0 + frontY1) / 2;
-          // Top basculante hinged at bottom (midY), opening top-to-bottom
-          const th = frontY1 - midY;
-          const oz = fz + th * Math.sin(0.95);
-          const oy = midY + th * Math.cos(0.95);
-          addQuad([[x0, midY, fz], [x1, midY, fz], [x1, oy, oz], [x0, oy, oz]], cabFinish.front, strokeColor, m.id);
+          // Top drawer pulled out
+          const pullTop = 26;
+          addBox(x0 + 2, midY + 1, z1 - 10, x1 - 2, frontY1 - 2, z1 + pullTop - 1, { top: "#f1f5f9", front: cabFinish.front, side: "#e2e8f0", stroke: strokeColor }, m.id);
+          addQuad([[x0, midY + 0.5, z1 + pullTop], [x1, midY + 0.5, z1 + pullTop], [x1, frontY1, z1 + pullTop], [x0, frontY1, z1 + pullTop]], cabFinish.front, strokeColor, m.id);
           // Bottom drawer pulled out (fruteira ventilada)
-          const pull = 22;
+          const pull = 18;
           addBox(x0 + 2, frontY0 + 1, z1 - 10, x1 - 2, midY - 2, z1 + pull - 1, { top: "#f1f5f9", front: cabFinish.front, side: "#e2e8f0", stroke: strokeColor }, m.id);
           const dFront = addQuad([[x0, frontY0, z1 + pull], [x1, frontY0, z1 + pull], [x1, midY - 0.5, z1 + pull], [x0, midY - 0.5, z1 + pull]], cabFinish.front, strokeColor, m.id);
           const slotZ = dFront ? dFront.avgZ + 0.05 : null;
@@ -2001,11 +2000,10 @@
         const fx = x1 + 0.3;
         if (isCooktopCombo) {
           const midY = (frontY0 + frontY1) / 2;
-          const th = frontY1 - midY;
-          const ox = fx + th * Math.sin(0.95);
-          const oy = midY + th * Math.cos(0.95);
-          addQuad([[fx, midY, z0], [fx, midY, z1], [ox, oy, z1], [ox, oy, z0]], cabFinish.front, strokeColor, m.id);
-          const pull = 22;
+          const pullTop = 26;
+          addBox(x1 - 10, midY + 1, z0 + 2, x1 + pullTop - 1, frontY1 - 2, z1 - 2, { top: "#f1f5f9", front: cabFinish.front, side: "#e2e8f0", stroke: strokeColor }, m.id);
+          addQuad([[x1 + pullTop, midY + 0.5, z0], [x1 + pullTop, midY + 0.5, z1], [x1 + pullTop, frontY1, z1], [x1 + pullTop, frontY1, z0]], cabFinish.front, strokeColor, m.id);
+          const pull = 18;
           addBox(x1 - 10, frontY0 + 1, z0 + 2, x1 + pull - 1, midY - 2, z1 - 2, { top: "#f1f5f9", front: cabFinish.front, side: "#e2e8f0", stroke: strokeColor }, m.id);
           const dFront = addQuad([[x1 + pull, frontY0, z0], [x1 + pull, frontY0, z1], [x1 + pull, midY - 0.5, z1], [x1 + pull, midY - 0.5, z0]], cabFinish.front, strokeColor, m.id);
           const slotZ = dFront ? dFront.avgZ + 0.05 : null;

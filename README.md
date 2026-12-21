@@ -10,7 +10,7 @@ Aplicação web interativa para projetar armários de cozinha planejados em form
 - **Medidas, Teto e Padrões de Marcenaria**
   - Dimensões configuráveis das paredes (Parede A e Parede B), **altura do teto / pé-direito (200–400 cm)**, altura da bancada, profundidade dos balcões/aéreos, rodapé/sóculo e vão entre bancada e aéreo.
 - **Catálogo de Componentes**
-  - **Balcões Inferiores**: Balcão Portas, Gaveteiro (4G), Balcão Pia / Cuba, Balcão Cooktop, **Cooktop Basculante + Gaveta**, **Porta-Temperos**, **Porta-Pano de Prato (nicho aberto)** e **Canto em L** (com largura na Parede A e retorno na Parede B configuráveis).
+  - **Balcões Inferiores**: Balcão Portas, Gaveteiro (4G), Balcão Pia / Cuba, Balcão Cooktop, **Cooktop 2 Gavetas (Fruteira)**, **Porta-Temperos**, **Porta-Pano de Prato (nicho aberto)** e **Canto em L** (com largura na Parede A e retorno na Parede B configuráveis).
   - **Armários Aéreos**: Aéreo Portas, Aéreo Basculante, Depurador / Coifa, Aéreo Geladeira, **Prateleiras (3 Níveis)** e **Aéreo Micro-ondas** (nicho inferior + portas superiores configuráveis).
   - **Colunas & Eletros**: Torre Quente, Paneleiro Alto, Espaço Geladeira e **Vassoureiro Deslizante** (com opção de inverter o lado interno).
   - **Aberturas**: Janela na parede com detecção automática de conflito (impede sobreposição de armários na área da janela).
